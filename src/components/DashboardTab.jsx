@@ -4,12 +4,12 @@ import { MdLogout, MdRefresh } from "react-icons/md";
 import { useAuth } from "../context/AuthContext";
 import * as api from "../api/collectorApi";
 import { card, muted, strong, btn, Spinner } from "./collector/ui";
-import OverviewTab from "./collector/OverviewTab";
-import BuildingsTab from "./collector/BuildingsTab";
-import CustomersTab from "./collector/CustomersTab";
-import InvoicesTab from "./collector/InvoicesTab";
-import WalletTab from "./collector/WalletTab";
-import ReportsTab from "./collector/ReportsTab";
+import OverviewTab from "..pages/collector/OverviewTab";
+import BuildingsTab from "..pages/collector/BuildingsTab";
+import CustomersTab from "..pages/collector/CustomersTab";
+import InvoicesTab from "..pages/collector/InvoicesTab";
+import WalletTab from "..pages/collector/WalletTab";
+import ReportsTab from "..pages/collector/ReportsTab";
 
 // ---- Data hook: loads from Rails, refreshes every 30s and when the tab becomes visible ----
 function useDashboard() {
