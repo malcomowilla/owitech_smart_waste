@@ -19,20 +19,17 @@ const send = (url, method, body) =>
 
 export const fetchDashboard = () => fetch("/api/collector/dashboard").then(handle);
 
+// ---- buildings & customers ----
 export const createBuilding = ({ name, area, units }) =>
   send("/api/collector/buildings", "POST", { name, area, units });
-
 export const updateBuilding = (id, { name, area, units }) =>
   send(`/api/collector/buildings/${id}`, "PATCH", { name, area, units });
-
 export const deleteBuilding = (id) => send(`/api/collector/buildings/${id}`, "DELETE");
 
 export const createCustomer = ({ name, phone, unit, buildingId }) =>
   send("/api/collector/customers", "POST", { name, phone, unit, collector_building_id: buildingId });
-
 export const updateCustomer = (id, { name, phone, unit, buildingId }) =>
   send(`/api/collector/customers/${id}`, "PATCH", { name, phone, unit, collector_building_id: buildingId });
-
 export const deleteCustomer = (id) => send(`/api/collector/customers/${id}`, "DELETE");
 
 // cash received by the collector (paybill payments are recorded automatically by the server)
@@ -42,21 +39,25 @@ export const recordCashPayment = (customerId, amount) =>
 export const requestWithdrawal = ({ amount, password }) =>
   send("/api/collector/withdrawals", "POST", { amount, password });
 
+// ---- statistics ----
+export const fetchStats = (year) =>
+  fetch(`/api/collector/stats${year ? `?year=${year}` : ""}`).then(handle);
 
-
-
-
-
-
-
-export const recordPayment = async (customerId) => {
-  const response = await fetch(`/api/collector/customers/${customerId}/pay`, {
-    method: "POST",
-  });
-  return handle(response);
+// ---- reports ----
+const reportParams = ({ period, month, year, kind }) => {
+  const q = new URLSearchParams({ period });
+  if (period === "month") q.set("month", month);
+  else q.set("year", year);
+  if (kind) q.set("kind", kind);
+  return q.toString();
 };
+export const fetchReport = (opts) => fetch(`/api/collector/reports?${reportParams(opts)}`).then(handle);
+export const reportCsvUrl = (opts) => `/api/collector/reports.csv?${reportParams(opts)}`;
 
-export const withdrawAll = async () => {
-  const response = await fetch("/api/collector/withdrawals", { method: "POST" });
-  return handle(response);
-};
+// ---- invoices ----
+export const fetchInvoices = (month) => fetch(`/api/collector/invoices?month=${month}`).then(handle);
+export const createInvoice = ({ customerId, month, packs = 1 }) =>
+  send("/api/collector/invoices", "POST", { customer_id: customerId, month, packs });
+export const createBulkInvoices = ({ month, packs = 1 }) =>
+  send("/api/collector/invoices/bulk", "POST", { month, packs });
+export const deleteInvoice = (id) => send(`/api/collector/invoices/${id}`, "DELETE");
