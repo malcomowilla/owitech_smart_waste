@@ -3,7 +3,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { MdLogout, MdRefresh } from "react-icons/md";
 import { useAuth } from "../context/AuthContext";
 import * as api from "../api/collectorApi";
-import { card, muted, strong, btn, Spinner } from "./collector/ui";
+import { card, muted, strong, btn, Spinner } from "..pages/collector/ui";
 import OverviewTab from "..pages/collector/OverviewTab";
 import BuildingsTab from "..pages/collector/BuildingsTab";
 import CustomersTab from "..pages/collector/CustomersTab";
