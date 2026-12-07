@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import * as api from "../../api/collectorApi";
 import {
-  card, muted, strong, input, btn, btnGhost, btnDanger, ksh, monthKey, monthLabel, shiftMonth, Empty, Modal,
+  card, muted, strong, btn, btnGhost, btnDanger, ksh, monthKey, monthLabel, shiftMonth, Empty, Modal,
   ConfirmModal, Segmented, Spinner, Stat, StatusBadge,
 } from "./ui";
 import InvoiceView from "./InvoiceView";
@@ -15,7 +15,6 @@ export default function InvoicesTab({ config, customers, busy, act }) {
   const [viewing, setViewing] = useState(null);
   const [removing, setRemoving] = useState(null);
   const [bulkOpen, setBulkOpen] = useState(false);
-  const [packs, setPacks] = useState("1");
 
   const reload = useCallback(async () => {
     try {
@@ -38,7 +37,7 @@ export default function InvoicesTab({ config, customers, busy, act }) {
   const count = (s) => invoices.filter((i) => i.status === s).length;
 
   const generateAll = async () => {
-    const { ok, result } = await act(() => api.createBulkInvoices({ month, packs: Number(packs) || 1 }), "");
+    const { ok, result } = await act(() => api.createBulkInvoices({ month }), "");
     if (ok) {
       toast.success(`${result.created} invoice(s) created, ${result.skipped} already existed`);
       setBulkOpen(false);
@@ -122,9 +121,7 @@ export default function InvoicesTab({ config, customers, busy, act }) {
                 <StatusBadge status={i.status} />
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600 dark:text-gray-400">
-                  {i.packs} pack(s) · due {i.dueOn}
-                </span>
+                <span className="text-gray-600 dark:text-gray-400">Monthly fee · due {i.dueOn}</span>
                 <span className="font-semibold tabular-nums text-gray-900 dark:text-white">
                   {ksh(i.paid)} / {ksh(i.total)}
                 </span>
@@ -145,14 +142,9 @@ export default function InvoicesTab({ config, customers, busy, act }) {
       {bulkOpen && (
         <Modal title={`Invoices for ${monthLabel(month)}`} onClose={() => setBulkOpen(false)}>
           <p className={muted}>
-            Creates one invoice for each of your {customers.length} customer(s). Customers who already have an invoice
-            for this month are skipped.
+            Creates one invoice per customer ({customers.length}). Customers who already have one for this month are
+            skipped. Each invoice is the customer's monthly fee, {ksh(config.monthlyFee)} by default.
           </p>
-          <label className="block text-sm text-gray-700 dark:text-gray-200">
-            Bag packs per customer
-            <input className={input + " mt-1"} type="number" min="1" max="100" value={packs} onChange={(e) => setPacks(e.target.value)} />
-          </label>
-          <p className={muted}>Each pack is {ksh(config.packPrice)}.</p>
           <div className="flex gap-2">
             <button onClick={() => setBulkOpen(false)} disabled={busy} className={btnGhost}>
               Cancel

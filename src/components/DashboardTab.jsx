@@ -10,6 +10,9 @@ import CustomersTab from "../pages/collector/CustomersTab";
 import InvoicesTab from "../pages/collector/InvoicesTab";
 import WalletTab from "../pages/collector/WalletTab";
 import ReportsTab from "../pages/collector/ReportsTab";
+import BagsTab from "../pages/collector/BagsTab";
+import ScheduleTab from "../pages/collector/ScheduleTab";
+
 
 // ---- Data hook: loads from Rails, refreshes every 30s and when the tab becomes visible ----
 function useDashboard() {
@@ -63,6 +66,8 @@ const TABS = [
   ["buildings", "Buildings"],
   ["customers", "Customers"],
   ["invoices", "Invoices"],
+  ["bags", "Bags"],
+  ["schedule", "Schedule"],
   ["wallet", "Wallet"],
   ["reports", "Reports"],
 ];
@@ -200,6 +205,12 @@ export default function DashboardTab() {
         <WalletTab config={data.config} transactions={data.transactions} balance={data.balance} busy={busy} act={act} />
       )}
       {data && tab === "reports" && <ReportsTab />}
+
+
+      {data && tab === "bags" && <BagsTab customers={data.customers} busy={busy} act={act} />}
+{data && tab === "schedule" && <ScheduleTab busy={busy} act={act} />}
+
+
     </div>
   );
 }

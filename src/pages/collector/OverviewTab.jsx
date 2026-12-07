@@ -136,7 +136,7 @@ export default function OverviewTab({ data, refreshKey, onGo }) {
                 <div className="h-2 rounded-full bg-green-500" style={{ width: `${paidRate}%` }} />
               </div>
               <p className="text-xs text-gray-500 dark:text-gray-400">
-                {paidRate}% of {customers.length} customer(s) have paid at least {ksh(config.packPrice)}.
+                {paidRate}% of {customers.length} customer(s) have paid their monthly fee.                
               </p>
               <button onClick={() => onGo("customers")} className={btnGhost}>
                 See who has not paid

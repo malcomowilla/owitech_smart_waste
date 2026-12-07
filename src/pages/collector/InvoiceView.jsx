@@ -72,24 +72,23 @@ export default function InvoiceView({ invoice: inv, config, onClose }) {
             </div>
           </div>
 
-          <table className="mt-6 w-full text-sm">
+          
+
+                    <table className="mt-6 w-full text-sm">
             <thead>
               <tr className="border-b border-gray-300 text-left text-xs uppercase text-gray-500">
                 <th className="py-2 font-semibold">Description</th>
-                <th className="py-2 text-right font-semibold">Qty</th>
-                <th className="py-2 text-right font-semibold">Unit price</th>
                 <th className="py-2 text-right font-semibold">Amount</th>
               </tr>
             </thead>
             <tbody>
               <tr className="border-b border-gray-200">
-                <td className="py-3">Bag pack(s) and garbage collection, {inv.periodLabel}</td>
-                <td className="py-3 text-right tabular-nums">{inv.packs}</td>
-                <td className="py-3 text-right tabular-nums">{ksh(inv.unitPrice)}</td>
+                <td className="py-3">Monthly garbage collection fee, {inv.periodLabel}</td>
                 <td className="py-3 text-right tabular-nums">{ksh(inv.total)}</td>
               </tr>
             </tbody>
           </table>
+
 
           <div className="mt-4 ml-auto w-56 space-y-1 text-sm">
             <div className="flex justify-between">

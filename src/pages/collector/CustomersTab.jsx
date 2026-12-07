@@ -12,8 +12,9 @@ function CustomerForm({ buildings, customers, initial, busy, onSubmit, onCancel 
   const [f, setF] = useState({
     name: initial?.name || "",
     phone: initial?.phone || "",
-    buildingId: initial?.buildingId || buildings[0]?.id,
+     buildingId: initial?.buildingId || buildings[0]?.id,
     unit: initial?.unit || "",
+    monthlyFee: initial?.customFee ? String(initial.fee) : "",
   });
 
   // same name already registered (maybe in another building): helps avoid duplicates
@@ -44,6 +45,16 @@ function CustomerForm({ buildings, customers, initial, busy, onSubmit, onCancel 
         ))}
       </select>
       <input className={input} placeholder="House / unit no." value={f.unit} onChange={(e) => setF({ ...f, unit: e.target.value })} />
+            <input
+        className={input}
+        type="number"
+        min="1"
+        placeholder="Monthly fee (leave blank for KSh 200)"
+        value={f.monthlyFee}
+        onChange={(e) => setF({ ...f, monthlyFee: e.target.value })}
+      />
+
+
       <div className="flex gap-2">
         <button onClick={onCancel} disabled={busy} className={btnGhost}>
           Cancel
@@ -96,7 +107,7 @@ export default function CustomersTab({ config, buildings, customers, busy, act, 
 
   const openCash = (c) => {
     setCashFor(c);
-    setCashAmount(String(c.shortBy > 0 ? c.shortBy : config.packPrice));
+    setCashAmount(String(c.shortBy > 0 ? c.shortBy : c.fee));
   };
 
   const saveCash = async () => {
@@ -106,7 +117,7 @@ export default function CustomersTab({ config, buildings, customers, busy, act, 
 
   const openInvoice = async (c) => {
     const { ok, result } = await act(
-      () => api.createInvoice({ customerId: c.id, month: monthKey(), packs: 1 }),
+      () => api.createInvoice({ customerId: c.id, month: monthKey() }),
       "Invoice ready"
     );
     if (ok) setInvoice(result.invoice);
@@ -197,7 +208,7 @@ export default function CustomersTab({ config, buildings, customers, busy, act, 
               <p className="text-gray-700 dark:text-gray-200">
                 {c.payStatus === "paid" && `Paid ${ksh(c.paidThisMonth)} this month`}
                 {c.payStatus === "partial" && `Paid ${ksh(c.paidThisMonth)}, short by ${ksh(c.shortBy)}`}
-                {c.payStatus === "unpaid" && `Nothing paid this month (${ksh(config.packPrice)} due)`}
+                {c.payStatus === "unpaid" && `Nothing paid this month (${ksh(c.fee)} due)`}                
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400">
                 {c.lastPaidAt ? `Last payment ${c.lastPaidAt}` : "No payments yet"}
@@ -205,10 +216,10 @@ export default function CustomersTab({ config, buildings, customers, busy, act, 
             </div>
 
             <div className="flex flex-wrap gap-2">
-              <span className={c.packs > 0 ? badgeGreen : badgeGray}>
-                {c.packs > 0 ? `${c.packs} pack(s) paid in total` : "No packs yet"}
+                            <span className={c.bagsIssued > 0 ? badgeGreen : badgeGray}>
+                {c.bagsIssued > 0 ? `${c.bagsIssued} bag(s) issued` : "No bags issued"}
               </span>
-              {c.credit > 0 && <span className={badgeGray}>Credit {ksh(c.credit)}</span>}
+
             </div>
 
             <div className="flex items-center justify-between gap-2 rounded-xl border border-gray-200 px-3 py-2 dark:border-gray-700">
@@ -248,8 +259,8 @@ export default function CustomersTab({ config, buildings, customers, busy, act, 
       {cashFor && (
         <Modal title={`Cash from ${cashFor.name}`} onClose={() => setCashFor(null)}>
           <p className={muted}>
-            Recorded as a cash payment: it adds bags for the customer and shows in reports as cash, but it does not go
-            into your wallet (the money never reached the paybill).
+            Recorded as a cash payment: it counts toward this month's fee and shows in reports as cash, but it does
+            not go into your wallet.
           </p>
           <input className={input} type="number" min="1" value={cashAmount} onChange={(e) => setCashAmount(e.target.value)} />
           <div className="flex gap-2">

@@ -26,10 +26,15 @@ export const updateBuilding = (id, { name, area, units }) =>
   send(`/api/collector/buildings/${id}`, "PATCH", { name, area, units });
 export const deleteBuilding = (id) => send(`/api/collector/buildings/${id}`, "DELETE");
 
-export const createCustomer = ({ name, phone, unit, buildingId }) =>
-  send("/api/collector/customers", "POST", { name, phone, unit, collector_building_id: buildingId });
-export const updateCustomer = (id, { name, phone, unit, buildingId }) =>
-  send(`/api/collector/customers/${id}`, "PATCH", { name, phone, unit, collector_building_id: buildingId });
+// monthlyFee is optional: blank means "use the company default (KSh 200)"
+export const createCustomer = ({ name, phone, unit, buildingId, monthlyFee }) =>
+  send("/api/collector/customers", "POST", {
+    name, phone, unit, collector_building_id: buildingId, monthly_fee: monthlyFee || null,
+  });
+export const updateCustomer = (id, { name, phone, unit, buildingId, monthlyFee }) =>
+  send(`/api/collector/customers/${id}`, "PATCH", {
+    name, phone, unit, collector_building_id: buildingId, monthly_fee: monthlyFee || null,
+  });
 export const deleteCustomer = (id) => send(`/api/collector/customers/${id}`, "DELETE");
 
 // cash received by the collector (paybill payments are recorded automatically by the server)
@@ -54,10 +59,23 @@ const reportParams = ({ period, month, year, kind }) => {
 export const fetchReport = (opts) => fetch(`/api/collector/reports?${reportParams(opts)}`).then(handle);
 export const reportCsvUrl = (opts) => `/api/collector/reports.csv?${reportParams(opts)}`;
 
-// ---- invoices ----
+// ---- invoices (flat monthly fee, no packs) ----
 export const fetchInvoices = (month) => fetch(`/api/collector/invoices?month=${month}`).then(handle);
-export const createInvoice = ({ customerId, month, packs = 1 }) =>
-  send("/api/collector/invoices", "POST", { customer_id: customerId, month, packs });
-export const createBulkInvoices = ({ month, packs = 1 }) =>
-  send("/api/collector/invoices/bulk", "POST", { month, packs });
+export const createInvoice = ({ customerId, month }) =>
+  send("/api/collector/invoices", "POST", { customer_id: customerId, month });
+export const createBulkInvoices = ({ month }) =>
+  send("/api/collector/invoices/bulk", "POST", { month });
 export const deleteInvoice = (id) => send(`/api/collector/invoices/${id}`, "DELETE");
+
+// ---- bag inventory ----
+export const fetchBags = () => fetch("/api/collector/bags").then(handle);
+export const addBagMovement = ({ kind, quantity, customerId, note }) =>
+  send("/api/collector/bags", "POST", {
+    kind, quantity, customer_id: customerId || null, note: note || null,
+  });
+
+// ---- collection schedule ----
+export const fetchSchedules = () => fetch("/api/collector/schedules").then(handle);
+export const saveSchedule = (buildingId, body) =>
+  send(`/api/collector/schedules/${buildingId}`, "PUT", body);
+export const markPickup = (body) => send("/api/collector/pickups", "POST", body);
