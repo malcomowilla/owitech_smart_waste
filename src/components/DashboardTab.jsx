@@ -74,6 +74,7 @@ const TABS = [
   ["schedule", "Schedule"],
   ["wallet", "Wallet"],
   ["reports", "Reports"],
+  ["accounting", "Accounting"]
 
 ];
 
