@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import toast, { Toaster } from "react-hot-toast";
-import { MdLogout, MdRefresh } from "react-icons/md";
+import { MdLogout, MdRefresh, MdHelpOutline } from "react-icons/md";
 import { useAuth } from "../context/AuthContext";
 import * as api from "../api/collectorApi";
 import { card, muted, strong, btn, Spinner } from "../pages/collector/ui";
@@ -13,10 +13,7 @@ import ReportsTab from "../pages/collector/ReportsTab";
 import BagsTab from "../pages/collector/BagsTab";
 import ScheduleTab from "../pages/collector/ScheduleTab";
 import AccountingTab from "../pages/collector/AccountingTab";
-
-
-
-
+import GuideTour, { buildSteps, tourSeen, markTourSeen } from "../pages/collector/GuideTour";
 
 // ---- Data hook: loads from Rails, refreshes every 30s and when the tab becomes visible ----
 function useDashboard() {
@@ -74,8 +71,7 @@ const TABS = [
   ["schedule", "Schedule"],
   ["wallet", "Wallet"],
   ["reports", "Reports"],
-  ["accounting", "Accounting"]
-
+  ["accounting", "Accounting"],
 ];
 
 export default function DashboardTab() {
@@ -88,6 +84,22 @@ export default function DashboardTab() {
     const fromHash = window.location.hash.slice(1);
     return TABS.some(([key]) => key === fromHash) ? fromHash : "overview";
   });
+
+  // ---- guided tour ----
+  const [tourOpen, setTourOpen] = useState(false);
+  const autoChecked = useRef(false);
+
+  // opens by itself once, only for a brand-new account (no buildings and no customers yet)
+  useEffect(() => {
+    if (!data || autoChecked.current) return;
+    autoChecked.current = true;
+    if (!tourSeen() && data.buildings.length === 0 && data.customers.length === 0) setTourOpen(true);
+  }, [data]);
+
+  const tourSteps = useMemo(
+    () => (data ? buildSteps(data.config, TABS.map(([key]) => key)) : []),
+    [data?.config?.paybill, data?.config?.monthlyFee] // eslint-disable-line react-hooks/exhaustive-deps
+  );
 
   // remembers the tab after a refresh
   const setTab = (key) => {
@@ -124,6 +136,12 @@ export default function DashboardTab() {
     await logout();
   };
 
+  const closeTour = () => {
+    markTourSeen();
+    setTourOpen(false);
+    setTab("overview");
+  };
+
   const updatedLabel = updatedAt ? updatedAt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
 
   return (
@@ -135,21 +153,33 @@ export default function DashboardTab() {
           <h1 className="text-4xl font-bold text-gray-900 dark:text-white">♻ TakaCollect</h1>
           <p className="mb-4 text-lg text-gray-600 dark:text-gray-400">{data?.config?.company || "Operator dashboard"}</p>
         </div>
-        <button
-          type="button"
-          onClick={handleLogout}
-          disabled={loggingOut}
-          className="flex shrink-0 items-center gap-1.5 rounded-xl border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
-        >
-          <MdLogout className="text-sm" aria-hidden="true" />
-          {loggingOut ? "Logging out…" : "Log out"}
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setTourOpen(true)}
+            disabled={!data}
+            className="flex items-center gap-1.5 rounded-xl border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
+          >
+            <MdHelpOutline className="text-sm" aria-hidden="true" />
+            Guide
+          </button>
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="flex items-center gap-1.5 rounded-xl border border-gray-300 px-3 py-2 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500 disabled:cursor-not-allowed disabled:opacity-60 dark:border-gray-600 dark:text-gray-200 dark:hover:bg-gray-700"
+          >
+            <MdLogout className="text-sm" aria-hidden="true" />
+            {loggingOut ? "Logging out…" : "Log out"}
+          </button>
+        </div>
       </div>
 
       <nav className="mb-3 flex gap-1 overflow-x-auto rounded-xl bg-gray-200 p-1 dark:bg-gray-700">
         {TABS.map(([key, label]) => (
           <button
             key={key}
+            data-tour={`tab-${key}`}
             onClick={() => (key === "customers" ? openCustomers("all") : setTab(key))}
             className={
               "flex-1 cursor-pointer whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-colors " +
@@ -207,16 +237,17 @@ export default function DashboardTab() {
       {data && tab === "invoices" && (
         <InvoicesTab config={data.config} customers={data.customers} busy={busy} act={act} />
       )}
+      {data && tab === "bags" && <BagsTab customers={data.customers} busy={busy} act={act} />}
+      {data && tab === "schedule" && <ScheduleTab busy={busy} act={act} />}
       {data && tab === "wallet" && (
         <WalletTab config={data.config} transactions={data.transactions} balance={data.balance} busy={busy} act={act} />
       )}
       {data && tab === "reports" && <ReportsTab />}
+      {data && tab === "accounting" && <AccountingTab busy={busy} act={act} />}
 
-
-      {data && tab === "bags" && <BagsTab customers={data.customers} busy={busy} act={act} />}
-{data && tab === "schedule" && <ScheduleTab busy={busy} act={act} />}
-{data && tab === "accounting" && <AccountingTab busy={busy} act={act} />}
-
+      {tourOpen && data && tourSteps.length > 0 && (
+        <GuideTour steps={tourSteps} onStep={(s) => s.tab && setTab(s.tab)} onClose={closeTour} />
+      )}
     </div>
   );
 }
