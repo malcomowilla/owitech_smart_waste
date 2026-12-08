@@ -79,3 +79,24 @@ export const fetchSchedules = () => fetch("/api/collector/schedules").then(handl
 export const saveSchedule = (buildingId, body) =>
   send(`/api/collector/schedules/${buildingId}`, "PUT", body);
 export const markPickup = (body) => send("/api/collector/pickups", "POST", body);
+
+
+
+
+// ---- accounting ----
+const accountingParams = ({ period, month, year, basis, kind }) => {
+  const q = new URLSearchParams({ period, basis });
+  if (period === "month") q.set("month", month);
+  else q.set("year", year);
+  if (kind) q.set("kind", kind);
+  return q.toString();
+};
+export const fetchAccounting = (opts) => fetch(`/api/collector/accounting?${accountingParams(opts)}`).then(handle);
+export const accountingExportUrl = (opts) => `/api/collector/accounting/export?${accountingParams(opts)}`;
+
+export const fetchEntries = () => fetch("/api/collector/entries").then(handle);
+export const addEntry = ({ kind, category, amount, date, description }) =>
+  send("/api/collector/entries", "POST", {
+    kind, category: kind === "expense" ? category : null, amount, entry_date: date, description,
+  });
+export const deleteEntry = (id) => send(`/api/collector/entries/${id}`, "DELETE");
