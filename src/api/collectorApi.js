@@ -19,6 +19,22 @@ const send = (url, method, body) =>
 
 export const fetchDashboard = () => fetch("/api/collector/dashboard").then(handle);
 
+// ---- forgot password (public, no login) ----
+// identifier is the account's email
+export const forgotPassword = (identifier) =>
+  send("/api/collector/password/forgot", "POST", { identifier });
+export const resetPassword = ({ identifier, code, password }) =>
+  send("/api/collector/password/reset", "POST", { identifier, code, password });
+
+// ---- profile (signed in) ----
+export const fetchProfile = () => fetch("/api/collector/profile").then(handle);
+export const updateProfile = ({ username, currentPassword }) =>
+  send("/api/collector/profile", "PATCH", { username, current_password: currentPassword });
+export const changePassword = ({ currentPassword, password, confirmation }) =>
+  send("/api/collector/profile/password", "POST", {
+    current_password: currentPassword, password, password_confirmation: confirmation,
+  });
+
 // ---- buildings & customers ----
 export const createBuilding = ({ name, area, units }) =>
   send("/api/collector/buildings", "POST", { name, area, units });
@@ -79,9 +95,6 @@ export const fetchSchedules = () => fetch("/api/collector/schedules").then(handl
 export const saveSchedule = (buildingId, body) =>
   send(`/api/collector/schedules/${buildingId}`, "PUT", body);
 export const markPickup = (body) => send("/api/collector/pickups", "POST", body);
-
-
-
 
 // ---- accounting ----
 const accountingParams = ({ period, month, year, basis, kind }) => {
