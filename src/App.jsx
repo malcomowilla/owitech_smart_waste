@@ -57,7 +57,7 @@ const LoginPage = lazy(() => import("./pages/auth/LoginPage"));
 function LandingRoute() {
   const navigate = useNavigate();
   return <LandingPage onSignIn={() => navigate("/login")}
-   onRegister={() => navigate("/signup")} onForgotPassword={() => navigate("/forgot")}/>;
+   onRegister={() => navigate("/signup")} />;
 }
 
 function SignupRoute() {
@@ -67,7 +67,8 @@ function SignupRoute() {
 
 function LoginRoute() {
   const navigate = useNavigate();
-  return <LoginPage onSwitchToSignup={() => navigate("/signup")} />;
+  return <LoginPage onSwitchToSignup={() => navigate("/signup")} 
+  onForgotPassword={() => navigate("/forgot")}/>;
 }
 
 
