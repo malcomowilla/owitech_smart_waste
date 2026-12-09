@@ -151,7 +151,7 @@ export default function LoginPage({ onSwitchToSignup, onForgotPassword  }) {
                     {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
                   </button>
 
- <div className="-mt-4 flex justify-end">
+              <div className="mt-2 flex justify-end">
                 <button
                   type="button"
                   onClick={onForgotPassword}
