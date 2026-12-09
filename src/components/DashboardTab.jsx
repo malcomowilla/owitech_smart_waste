@@ -14,6 +14,9 @@ import BagsTab from "../pages/collector/BagsTab";
 import ScheduleTab from "../pages/collector/ScheduleTab";
 import AccountingTab from "../pages/collector/AccountingTab";
 import GuideTour, { buildSteps, tourSeen, markTourSeen } from "../pages/collector/GuideTour";
+import ProfileTab from "../pages/collector/ProfileTab";
+
+
 
 // ---- Data hook: loads from Rails, refreshes every 30s and when the tab becomes visible ----
 function useDashboard() {

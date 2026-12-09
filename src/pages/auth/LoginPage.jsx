@@ -16,7 +16,7 @@ const iconClass =
   "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg text-gray-400 " +
   "transition peer-focus:text-green-500 dark:text-white/30 dark:peer-focus:text-green-400";
 
-export default function LoginPage({ onSwitchToSignup }) {
+export default function LoginPage({ onSwitchToSignup, onForgotPassword  }) {
   const { login } = useAuth();
   const [form, setForm] = useState({ identifier: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
@@ -128,6 +128,7 @@ export default function LoginPage({ onSwitchToSignup }) {
                 >
                   Password
                 </label>
+
                 <div className="relative">
                   <input
                     id="password"
@@ -149,7 +150,20 @@ export default function LoginPage({ onSwitchToSignup }) {
                   >
                     {showPassword ? <AiOutlineEyeInvisible /> : <AiOutlineEye />}
                   </button>
+
+
+
                 </div>
+
+                              <div className="-mt-2 flex justify-end">
+                <button
+                  type="button"
+                  onClick={onForgotPassword}
+                  className="cursor-pointer text-sm font-semibold text-green-600 transition hover:text-green-700 hover:underline dark:text-green-400 dark:hover:text-green-300"
+                >
+                  Forgot password?
+                </button>
+              </div>
               </div>
 
               <button
