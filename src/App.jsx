@@ -44,6 +44,7 @@ import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./redirects/ProtectedRoute";
 import GuestRoute from "./redirects/GuestRoute";
 import PageLoader from "./loader/PageLoader";
+import ForgotPasswordPage from './pages/collector/ForgotPasswordPage'
 import "./App.css";
 
 const DashboardTab = lazy(() => import("./components/DashboardTab"));
@@ -55,7 +56,8 @@ const LoginPage = lazy(() => import("./pages/auth/LoginPage"));
 // The pages get their buttons from the router
 function LandingRoute() {
   const navigate = useNavigate();
-  return <LandingPage onSignIn={() => navigate("/login")} onRegister={() => navigate("/signup")} />;
+  return <LandingPage onSignIn={() => navigate("/login")}
+   onRegister={() => navigate("/signup")} onForgotPassword={() => navigate("/forgot")}/>;
 }
 
 function SignupRoute() {
@@ -68,6 +70,13 @@ function LoginRoute() {
   return <LoginPage onSwitchToSignup={() => navigate("/signup")} />;
 }
 
+
+
+function ForgotPasswordRoute() {
+  const navigate = useNavigate();
+  return <ForgotPasswordPage onBack={() => navigate("/login")} />;
+}
+
 function App() {
   return (
     <AuthProvider>
@@ -76,6 +85,7 @@ function App() {
           <Route path="/" element={<GuestRoute><LandingRoute /></GuestRoute>} />
           <Route path="/signup" element={<GuestRoute><SignupRoute /></GuestRoute>} />
           <Route path="/login" element={<GuestRoute><LoginRoute /></GuestRoute>} />
+          <Route path='/forgot' element={<GuestRoute><ForgotPasswordRoute /> </GuestRoute>}/>
           <Route path="/collector-dashboard" element={<ProtectedRoute><DashboardTab /></ProtectedRoute>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
