@@ -108,6 +108,14 @@ export default function LandingPage({
             <a href="#contact" className="transition hover:text-green-600 dark:hover:text-green-400">
               Contact
             </a>
+
+                  <a
+        href="/market/buyers"
+        className="hidden text-sm font-semibold text-green-700 hover:underline sm:inline dark:text-green-400"
+      >
+        Buyers: log in or list
+      </a>
+
           </nav>
           <div className="flex items-center gap-2">
             <button
@@ -151,6 +159,10 @@ export default function LandingPage({
               <a href={PHONE_LINK} className={secondary + " w-full sm:w-auto"}>
                 <MdPhone aria-hidden="true" /> Call {PHONE_DISPLAY}
               </a>
+
+              <a href="/market/buyers" className={secondary + " w-full sm:w-auto"}>
+  Recycler or buyer? List your business
+</a>
             </div>
             <p className="mt-4 text-sm text-gray-500 dark:text-white/50">
               Free to join. We only earn {FEE_PERCENT}% when you get paid.
@@ -359,6 +371,11 @@ export default function LandingPage({
                 >
                   <FaWhatsapp aria-hidden="true" /> WhatsApp
                 </a>
+
+
+                <a href="/market/buyers" className="font-medium transition hover:text-green-600 dark:hover:text-green-400">
+  Buyer login
+</a>
               </div>
 
               <ul className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-green-100/90">
