@@ -17,6 +17,7 @@ const BRAND = "TakaCollect";
 const PHONE_DISPLAY = "0791 568 852";
 const PHONE_LINK = "tel:+254791568852";
 const WHATSAPP_LINK = "https://wa.me/254791568852";
+const FEE_PERCENT = 2;
 
 const FEATURES = [
   {
@@ -57,6 +58,21 @@ const STEPS = [
   { title: "Get paid, then withdraw", text: "Customers pay by M-Pesa. You track everything and withdraw your earnings." },
 ];
 
+const PRICING_POINTS = [
+  "No setup fee",
+  "No monthly subscription",
+  "Unlimited buildings and customers",
+  "Invoices, reports and SMS receipts included",
+];
+
+const PRICING_EXAMPLES = [
+  { collected: 50000 },
+  { collected: 100000 },
+  { collected: 250000 },
+];
+
+const kes = (n) => "KES " + Math.round(n).toLocaleString("en-KE");
+
 const primary =
   "inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-green-600 px-6 py-3 text-sm font-semibold text-white " +
   "shadow-lg shadow-green-600/25 transition hover:bg-green-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-green-500/30 " +
@@ -85,6 +101,9 @@ export default function LandingPage({
             </a>
             <a href="#how" className="transition hover:text-green-600 dark:hover:text-green-400">
               How it works
+            </a>
+            <a href="#pricing" className="transition hover:text-green-600 dark:hover:text-green-400">
+              Pricing
             </a>
             <a href="#contact" className="transition hover:text-green-600 dark:hover:text-green-400">
               Contact
@@ -133,6 +152,9 @@ export default function LandingPage({
                 <MdPhone aria-hidden="true" /> Call {PHONE_DISPLAY}
               </a>
             </div>
+            <p className="mt-4 text-sm text-gray-500 dark:text-white/50">
+              Free to join. We only earn {FEE_PERCENT}% when you get paid.
+            </p>
           </div>
 
           {/* Dashboard preview */}
@@ -221,8 +243,85 @@ export default function LandingPage({
           </div>
         </section>
 
+        {/* Pricing */}
+        <section id="pricing" className="bg-gray-50 px-5 py-20 dark:bg-white/[0.03]">
+          <div className="mx-auto max-w-5xl">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Simple pricing</h2>
+              <p className="mt-3 text-gray-600 dark:text-white/60">
+                You only pay when you get paid. No monthly bills, no surprises.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-6 lg:grid-cols-2">
+              {/* The offer */}
+              <div className="rounded-2xl border border-green-400 bg-white p-8 shadow-sm dark:border-green-500/40 dark:bg-gray-900">
+                <p className="text-sm font-semibold text-green-700 dark:text-green-400">Pay as you earn</p>
+                <div className="mt-3 flex items-end gap-2">
+                  <span className="text-6xl font-bold tracking-tight">{FEE_PERCENT}%</span>
+                  <span className="pb-2 text-gray-600 dark:text-white/60">of the money you collect</span>
+                </div>
+                <p className="mt-4 text-sm leading-relaxed text-gray-600 dark:text-white/60">
+                  For every payment your customers make through {BRAND}, we keep {FEE_PERCENT}% and the rest goes
+                  straight to your wallet. If nobody pays, you pay nothing.
+                </p>
+                <ul className="mt-6 space-y-2.5 text-sm">
+                  {PRICING_POINTS.map((t) => (
+                    <li key={t} className="flex items-center gap-2">
+                      <MdCheckCircle
+                        aria-hidden="true"
+                        className="shrink-0 text-lg text-green-600 dark:text-green-400"
+                      />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+                <button type="button" onClick={onRegister} className={primary + " mt-8 w-full"}>
+                  Register for free <MdArrowForward aria-hidden="true" />
+                </button>
+              </div>
+
+              {/* Worked example */}
+              <div className="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-white/10 dark:bg-gray-900">
+                <h3 className="text-lg font-semibold">What it looks like</h3>
+                <p className="mt-1 text-sm text-gray-600 dark:text-white/60">
+                  Example of what you keep from a month of collections.
+                </p>
+                <div className="mt-5 overflow-x-auto">
+                  <table className="w-full text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-gray-200 text-gray-500 dark:border-white/10 dark:text-white/50">
+                        <th className="py-2 pr-4 font-medium">Customers paid</th>
+                        <th className="py-2 pr-4 font-medium">Our {FEE_PERCENT}%</th>
+                        <th className="py-2 font-medium">You keep</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {PRICING_EXAMPLES.map(({ collected }) => (
+                        <tr key={collected} className="border-b border-gray-100 last:border-0 dark:border-white/5">
+                          <td className="py-3 pr-4 whitespace-nowrap">{kes(collected)}</td>
+                          <td className="py-3 pr-4 whitespace-nowrap text-gray-600 dark:text-white/60">
+                            {kes((collected * FEE_PERCENT) / 100)}
+                          </td>
+                          <td className="py-3 whitespace-nowrap font-semibold text-green-700 dark:text-green-400">
+                            {kes(collected - (collected * FEE_PERCENT) / 100)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="mt-5 text-xs leading-relaxed text-gray-500 dark:text-white/50">
+                  Simple rule: for every KES 100 a customer pays, KES {100 - FEE_PERCENT} is yours and KES {FEE_PERCENT}{" "}
+                  covers the system, SMS receipts and support.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Call to action + contact */}
-        <section id="contact" className="px-5 pb-20">
+        <section id="contact" className="px-5 py-20">
           <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl bg-gradient-to-br from-green-600 via-green-700 to-emerald-900 px-6 py-14 text-center text-white sm:px-12">
             <div
               aria-hidden="true"
@@ -287,4 +386,3 @@ export default function LandingPage({
     </div>
   );
 }
-
