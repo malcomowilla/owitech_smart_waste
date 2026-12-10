@@ -113,3 +113,15 @@ export const addEntry = ({ kind, category, amount, date, description }) =>
     kind, category: kind === "expense" ? category : null, amount, entry_date: date, description,
   });
 export const deleteEntry = (id) => send(`/api/collector/entries/${id}`, "DELETE");
+
+
+
+// ---- market (buyers who want collectors' waste) ----
+export const fetchMarket = ({ material, area } = {}) => {
+  const q = new URLSearchParams();
+  if (material) q.set("material", material);
+  if (area) q.set("area", area);
+  return fetch(`/api/collector/market?${q}`).then(handle);
+};
+export const trackMarket = (id, kind) =>
+  send(`/api/collector/market/${id}/track`, "POST", { kind });
