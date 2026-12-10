@@ -71,6 +71,18 @@ export default function MarketTab({ area }) {
       {loading ? <p className="text-sm text-slate-400">Loading buyers…</p>
         : items.length === 0 ? <p className="text-sm text-slate-400">No buyers listed for this yet. Check back soon.</p>
         : items.map((l) => <Card key={l.id} l={l} />)}
+
+      <div className="rounded-2xl border border-dashed border-slate-300 p-4 text-center dark:border-slate-700">
+        <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">Know a business that buys waste?</p>
+        <p className="mt-1 text-xs text-slate-500">Tell them they can list their offer here and reach collectors.</p>
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(`List your recycling business on TakaCollect and reach garbage collectors directly: ${window.location.origin}/market/buyers`)}`}
+          target="_blank" rel="noreferrer"
+          className="mt-2 inline-block rounded-lg border border-emerald-600 px-4 py-2 text-sm font-semibold text-emerald-700"
+        >
+          Share on WhatsApp
+        </a>
+      </div>
     </div>
   );
 }

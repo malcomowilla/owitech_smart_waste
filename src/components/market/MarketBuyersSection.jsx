@@ -38,6 +38,25 @@ export default function MarketBuyersSection() {
           <p className="mt-3 text-sm text-gray-500 dark:text-white/50">Your first 12 hours are free. No card needed.</p>
         </div>
 
+
+        {/* Example of what collectors see, so the service is recognisable at a glance */}
+        <div className="mx-auto max-w-md">
+          <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-white/50">
+            Example of a listing collectors see in the app
+          </p>
+          <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-gray-900">
+            <span className="mb-2 inline-block rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">Sponsored</span>
+            <p className="font-semibold">GreenCycle Ltd</p>
+            <p className="text-sm text-gray-700 dark:text-white/70">Buying clean PET plastic: KSh 20/kg</p>
+            <p className="text-xs text-gray-500 dark:text-white/50">Nairobi, Kiambu · Verified buyer</p>
+            <div className="mt-3 flex gap-2">
+              <span className="flex-1 rounded-lg border border-gray-300 py-2 text-center text-sm font-semibold dark:border-white/20">Call</span>
+              <span className="flex-1 rounded-lg bg-green-600 py-2 text-center text-sm font-semibold text-white dark:bg-green-500 dark:text-gray-950">WhatsApp</span>
+            </div>
+          </div>
+          <p className="mt-2 text-center text-xs text-gray-500 dark:text-white/50">Sample only. The company and price are made up.</p>
+        </div>
+
         <ol className="grid gap-6 md:grid-cols-3">
           {STEPS.map(([title, text], i) => (
             <li key={title} className="rounded-2xl border border-gray-200 p-6 dark:border-white/10">

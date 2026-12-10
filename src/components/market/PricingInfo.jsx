@@ -1,6 +1,10 @@
-
-
-
+// src/components/market/PricingInfo.jsx
+// One honest pricing + free-trial explanation, used on the landing page AND inside the buyer portal.
+// Numbers come from /api/market/pricing (MarketListing::PRICING on the server), so the page can never
+// show a price different from what is charged. Change a price in ONE place (the model) and every page follows.
+//
+// <PricingInfo />        dark-mode aware (landing page)
+// <PricingInfo light />  always light (buyer portal, which is a light page)
 import React, { useState, useEffect } from 'react';
 
 export function usePricing() {
