@@ -52,6 +52,7 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const LandingPage = lazy(() => import("./pages/LandingPage"));
 const SignupPage = lazy(() => import("./pages/auth/SignupPage"));
 const LoginPage = lazy(() => import("./pages/auth/LoginPage"));
+const BuyerPortal = lazy(() => import('./components/market/BuyerPortal'))
 
 // The pages get their buttons from the router
 function LandingRoute() {
@@ -89,6 +90,7 @@ function App() {
           <Route path='/forgot' element={<GuestRoute><ForgotPasswordRoute /> </GuestRoute>}/>
           <Route path="/collector-dashboard" element={<ProtectedRoute><DashboardTab /></ProtectedRoute>} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/market/buyers" element={<BuyerPortal />} />
         </Routes>
       </Suspense>
     </AuthProvider>
